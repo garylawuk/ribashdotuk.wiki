@@ -145,7 +145,7 @@ SELECT COUNT(*) FROM compressor_data WHERE compressor='Compressor_3';
 .dump Compressor_data
 .quit
 ```
----
+
 - reload db
 
 ```pwsh
