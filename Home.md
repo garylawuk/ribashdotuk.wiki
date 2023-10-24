@@ -1,5 +1,5 @@
 # Sample database
-
+---
 ## Install sqlite
 
 Windows users — open `powershell.exe`:-
@@ -18,6 +18,7 @@ mkdir $HOME/sqlite
 cd !:1
 ```
 
+---
 ## Download sample data
 
 - Download sample data from [https://is.gd/sampledata_zip](https://is.gd/sampledata_zip)
@@ -25,6 +26,7 @@ cd !:1
 - unzip this using `Expand-Archive` on Windows or `unzip` on Mac
 - delete the zip archive
 
+---
 ## Create a database
 
 - open a new empty sample database
@@ -35,6 +37,7 @@ sqlite3 sample.db
 
 - note the default database is called “main”, not sample
 
+---
 ## Create your schema
 
 - create a schema
@@ -54,6 +57,7 @@ CREATE TABLE compressor_data (
 );
 ```
 
+---
 ## What happened?
 
 - read the schema
@@ -63,6 +67,7 @@ CREATE TABLE compressor_data (
 ```
 - slightly more comprehensive version from the `.dump` command
 
+---
 ## Load one record
 
 - load data (this is just one example record)
@@ -92,7 +97,7 @@ VALUES (
   263.5
 );
 ```
-
+---
 ## What happened?
 
 - did this work?
@@ -107,7 +112,7 @@ SELECT * FROM Compressor_data WHERE ID='9' and Compressor='Compressor_1';
 ```sql
 DELETE FROM Compressor_data;
 ```
-
+---
 ## Bulk load data
 
 - there is a .csv bulk load command for sqlite
@@ -119,7 +124,7 @@ DELETE FROM Compressor_data;
 .import --skip 1 Source_Data_Compressor_2.csv compressor_data
 .import --skip 1 Source_Data_Compressor_3.csv compressor_data
 ```
-
+---
 ## What happened?
 
 - did it work?
@@ -130,7 +135,7 @@ SELECT * FROM compressor_data LIMIT 5;
 SELECT COUNT(*) FROM compressor_data;
 SELECT COUNT(*) FROM compressor_data WHERE compressor='Compressor_3';
 ```
-
+---
 ## Save the DB
 
 - backup the db to disk
@@ -140,7 +145,7 @@ SELECT COUNT(*) FROM compressor_data WHERE compressor='Compressor_3';
 .dump Compressor_data
 .quit
 ```
-
+---
 - reload db
 
 ```pwsh
